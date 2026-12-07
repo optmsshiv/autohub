@@ -1,0 +1,12 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:config|database)(?:/|$) - [F,NC,L]
+    RewriteRule ^api/.*\.php$ - [F,NC,L]
+    RewriteRule ^api/v1/([a-z0-9-]+)$ api/v1/$1.php [QSA,END,NC]
+</IfModule>
+
+<FilesMatch "^(?:\.env|composer\.(?:json|lock))$">
+    Require all denied
+</FilesMatch>

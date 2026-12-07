@@ -1,0 +1,37 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #172033;
+    background: #f4f6fa;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+a { color: inherit; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; padding: 1.5rem 1rem; background: #172033; color: white; }
+.brand { display: block; margin: 0 0 2rem; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.sidebar nav { display: grid; gap: .4rem; }
+.sidebar nav a, .link-button { padding: .65rem .75rem; border: 0; border-radius: .4rem; color: inherit; background: transparent; text-align: left; text-decoration: none; }
+.sidebar nav a:hover, .link-button:hover { background: #2a3650; }
+.link-button { margin-top: 2rem; }
+.main-content { flex: 1; min-width: 0; }
+.topbar { padding: 1rem 2rem; background: white; border-bottom: 1px solid #e3e7ef; }
+.topbar a { font-weight: 700; text-decoration: none; }
+.page-heading, .card { margin: 1.5rem 2rem; }
+.card, .login-card { padding: 1.5rem; border: 1px solid #e3e7ef; border-radius: .75rem; background: white; }
+.login-page { display: grid; place-items: center; padding: 1rem; }
+.login-card { width: min(100%, 420px); }
+label { display: grid; gap: .4rem; margin: 1rem 0; }
+input { width: 100%; padding: .65rem; border: 1px solid #cbd2df; border-radius: .35rem; }
+button[type="submit"] { padding: .7rem 1rem; border: 0; border-radius: .35rem; color: white; background: #3156a3; }
+.error { color: #a32020; }
+.toast { position: fixed; right: 1rem; bottom: 1rem; display: none; padding: .75rem 1rem; border-radius: .4rem; color: white; background: #172033; }
+.toast.visible { display: block; }
+@media (max-width: 650px) {
+    .sidebar { width: 150px; padding: 1rem .5rem; }
+    .topbar { padding: 1rem; }
+    .page-heading, .card { margin: 1rem; }
+}
