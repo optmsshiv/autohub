@@ -46,7 +46,7 @@
   <div class="sidebar-help">
     <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
     <div><strong>Need help?</strong><small>Stock, billing or audit issue?</small></div>
-    <a href="/autohub/pages/audit-logs">View logs →</a>
+    <a href="/../pages/audit-logs">View logs →</a>
   </div>
 
   <div class="sidebar-user">
@@ -65,7 +65,7 @@
     <button class="icon-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
     <div>
       <div class="topbar-title"><?= htmlspecialchars($pageTitle ?? 'Dashboard') ?></div>
-      <div class="breadcrumb"><a href="/autohub/pages/dashboard">Home</a> <span>/</span> <span><?= htmlspecialchars($pageTitle ?? 'Dashboard') ?></span></div>
+      <div class="breadcrumb"><a href="/../pages/dashboard">Home</a> <span>/</span> <span><?= htmlspecialchars($pageTitle ?? 'Dashboard') ?></span></div>
     </div>
   </div>
   <div class="topbar-center">
@@ -79,7 +79,7 @@
       <div>⚠️ 6 items low in stock</div>
       <div>✅ New sale — ₹2,450</div>
       <div>🔋 Battery warranty expiring</div>
-      <a href="/autohub/pages/audit-logs">View all →</a>
+      <a href="/../pages/audit-logs">View all →</a>
     </div>
     <div class="top-avatar">SS</div>
   </div>
