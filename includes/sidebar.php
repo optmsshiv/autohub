@@ -15,32 +15,32 @@
 
   <nav class="sidebar-nav" id="sidebarNav">
     <div class="nav-section">MAIN</div>
-    <a class="nav-link" data-page="dashboard" href="/autohub/pages/dashboard"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
-    <a class="nav-link" data-page="pos" href="/autohub/pages/pos"><i class="fa-solid fa-cash-register"></i><span>POS Billing</span><span class="nav-badge">HOT</span></a>
+    <a class="nav-link" data-page="dashboard" href="/../pages/dashboard"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+    <a class="nav-link" data-page="pos" href="/../pages/pos"><i class="fa-solid fa-cash-register"></i><span>POS Billing</span><span class="nav-badge">HOT</span></a>
 
     <div class="nav-section">CATALOG</div>
-    <a class="nav-link" data-page="products" href="/autohub/pages/products"><i class="fa-solid fa-boxes-stacked"></i><span>Products</span></a>
-    <a class="nav-link" data-page="inventory" href="/autohub/pages/inventory"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
-    <a class="nav-link" data-page="stock-audit" href="/autohub/pages/stock-audit"><i class="fa-solid fa-clipboard-check"></i><span>Stock Audit</span></a>
-    <a class="nav-link" data-page="batteries" href="/autohub/pages/batteries"><i class="fa-solid fa-car-battery"></i><span>Batteries</span></a>
+    <a class="nav-link" data-page="products" href="/../pages/products"><i class="fa-solid fa-boxes-stacked"></i><span>Products</span></a>
+    <a class="nav-link" data-page="inventory" href="/../pages/inventory"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-link" data-page="stock-audit" href="/../pages/stock-audit"><i class="fa-solid fa-clipboard-check"></i><span>Stock Audit</span></a>
+    <a class="nav-link" data-page="batteries" href="/../pages/batteries"><i class="fa-solid fa-car-battery"></i><span>Batteries</span></a>
 
     <div class="nav-section">TRANSACTIONS</div>
-    <a class="nav-link" data-page="purchases" href="/autohub/pages/purchases"><i class="fa-solid fa-cart-flatbed"></i><span>Purchase</span></a>
-    <a class="nav-link" data-page="sales" href="/autohub/pages/sales"><i class="fa-solid fa-file-invoice"></i><span>Sales</span></a>
+    <a class="nav-link" data-page="purchases" href="/../pages/purchases"><i class="fa-solid fa-cart-flatbed"></i><span>Purchase</span></a>
+    <a class="nav-link" data-page="sales" href="/../pages/sales"><i class="fa-solid fa-file-invoice"></i><span>Sales</span></a>
 
     <div class="nav-section">PARTNERS</div>
-    <a class="nav-link" data-page="customers" href="/autohub/pages/customers"><i class="fa-solid fa-users"></i><span>Customers</span></a>
-    <a class="nav-link" data-page="suppliers" href="/autohub/pages/suppliers"><i class="fa-solid fa-truck-field"></i><span>Suppliers</span></a>
+    <a class="nav-link" data-page="customers" href="/../pages/customers"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-link" data-page="suppliers" href="/../pages/suppliers"><i class="fa-solid fa-truck-field"></i><span>Suppliers</span></a>
 
     <div class="nav-section">FINANCE</div>
-    <a class="nav-link" data-page="accounts" href="/autohub/pages/accounts"><i class="fa-solid fa-sack-dollar"></i><span>Accounts</span></a>
-    <a class="nav-link" data-page="reports" href="/autohub/pages/reports"><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a>
+    <a class="nav-link" data-page="accounts" href="/../pages/accounts"><i class="fa-solid fa-sack-dollar"></i><span>Accounts</span></a>
+    <a class="nav-link" data-page="reports" href="/../pages/reports"><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a>
 
     <div class="nav-section">ADMIN</div>
-    <a class="nav-link" data-page="users" href="/autohub/pages/users"><i class="fa-solid fa-user-shield"></i><span>Users &amp; Roles</span></a>
-    <a class="nav-link" data-page="tenants" href="/autohub/pages/tenants"><i class="fa-solid fa-building"></i><span>Tenants (Shops)</span></a>
-    <a class="nav-link" data-page="audit-logs" href="/autohub/pages/audit-logs"><i class="fa-solid fa-clock-rotate-left"></i><span>Audit Logs</span></a>
-    <a class="nav-link" data-page="settings" href="/autohub/pages/settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+    <a class="nav-link" data-page="users" href="/../pages/users"><i class="fa-solid fa-user-shield"></i><span>Users &amp; Roles</span></a>
+    <a class="nav-link" data-page="tenants" href="/../pages/tenants"><i class="fa-solid fa-building"></i><span>Tenants (Shops)</span></a>
+    <a class="nav-link" data-page="audit-logs" href="/../pages/audit-logs"><i class="fa-solid fa-clock-rotate-left"></i><span>Audit Logs</span></a>
+    <a class="nav-link" data-page="settings" href="/../pages/settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
   </nav>
 
   <div class="sidebar-help">

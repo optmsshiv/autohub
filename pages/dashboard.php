@@ -8,8 +8,8 @@ require __DIR__ . '/../includes/sidebar.php'; ?>
             <small class="text-muted" id="shopLine">Loading your shop...</small>
         </div>
         <div class="d-flex gap-2">
-            <button class="btn btn-outline-secondary btn-sm" onclick="location.href='/autohub/pages/stock-audit'"><i class="fa-solid fa-clipboard-check"></i> Stock Audit</button>
-            <button class="btn btn-primary btn-sm" onclick="location.href='/autohub/pages/pos'"><i class="fa-solid fa-cash-register"></i> New Sale</button>
+            <button class="btn btn-outline-secondary btn-sm" onclick="location.href='/../pages/stock-audit'"><i class="fa-solid fa-clipboard-check"></i> Stock Audit</button>
+            <button class="btn btn-primary btn-sm" onclick="location.href='/../pages/pos'"><i class="fa-solid fa-cash-register"></i> New Sale</button>
         </div>
     </div>
 
@@ -35,7 +35,7 @@ require __DIR__ . '/../includes/sidebar.php'; ?>
                 <div class="kpi-top"><span class="kpi-icon blue"><i class="fa-solid fa-indian-rupee-sign"></i></span><span class="kpi-trend up">▲ Today</span></div>
                 <div class="kpi-label">Today's Sales</div>
                 <div class="kpi-value" id="kpiSales">₹0</div>
-                <div class="kpi-sub"><span id="kpiOrders">0</span> orders today • <a href="/autohub/pages/sales">View sales →</a></div>
+                <div class="kpi-sub"><span id="kpiOrders">0</span> orders today • <a href="/../pages/sales">View sales →</a></div>
             </div>
             <div class="kpi-card kpi-green">
                 <div class="kpi-top"><span class="kpi-icon green"><i class="fa-solid fa-warehouse"></i></span><span class="kpi-trend">Stock Value</span></div>
@@ -47,13 +47,13 @@ require __DIR__ . '/../includes/sidebar.php'; ?>
                 <div class="kpi-top"><span class="kpi-icon red"><i class="fa-solid fa-triangle-exclamation"></i></span><span class="kpi-trend down" id="lowBadge">0 Low</span></div>
                 <div class="kpi-label">Low Stock Alert</div>
                 <div class="kpi-value" id="kpiLow">0 Items</div>
-                <div class="kpi-sub">Below min. stock • <a href="/autohub/pages/inventory">Reorder →</a></div>
+                <div class="kpi-sub">Below min. stock • <a href="/../pages/inventory">Reorder →</a></div>
             </div>
             <div class="kpi-card kpi-amber">
                 <div class="kpi-top"><span class="kpi-icon amber"><i class="fa-solid fa-users"></i></span><span class="kpi-trend">Total</span></div>
                 <div class="kpi-label">Customers &amp; Users</div>
                 <div class="kpi-value" id="kpiCustomers">0</div>
-                <div class="kpi-sub"><span id="kpiUsers">0</span> team users • <a href="/autohub/pages/users">Manage →</a></div>
+                <div class="kpi-sub"><span id="kpiUsers">0</span> team users • <a href="/../pages/users">Manage →</a></div>
             </div>
         </div>
 
@@ -101,7 +101,7 @@ require __DIR__ . '/../includes/sidebar.php'; ?>
                 <div class="dash-card-head">
                     <div>
                         <h6>🕒 Recent Activity</h6><small>Audit log — who did what</small>
-                    </div><a href="/autohub/pages/audit-logs" class="link-btn">All logs →</a>
+                    </div><a href="/../pages/audit-logs" class="link-btn">All logs →</a>
                 </div>
                 <div id="auditList">
                     <div class="empty">Loading activity...</div>
@@ -114,7 +114,7 @@ require __DIR__ . '/../includes/sidebar.php'; ?>
             <div class="dash-card-head">
                 <div>
                     <h6>🧾 Recent Sales</h6><small>Latest bills in this shop</small>
-                </div><a href="/autohub/pages/sales" class="link-btn">All sales →</a>
+                </div><a href="/../pages/sales" class="link-btn">All sales →</a>
             </div>
             <div id="salesList">
                 <div class="empty">Loading sales...</div>
