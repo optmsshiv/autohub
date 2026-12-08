@@ -1,41 +1,23 @@
 <?php
-declare(strict_types=1);
-
-final class Auth
+require_once __DIR__ . '/Database.php';
+class Auth
 {
-    public static function user(): ?array
+    public static function makeToken($u)
     {
-        return isset($_SESSION['user']) && is_array($_SESSION['user'])
-            ? $_SESSION['user']
-            : null;
+        $cfg = require __DIR__ . '/../../config/app.php';
+        $p = base64_encode(json_encode(['id' => $u['id'], 'tenant_id' => $u['tenant_id'], 'role' => $u['role'], 'email' => $u['email'], 'name' => $u['name'], 'exp' => time() + $cfg['jwt_expires_days'] * 86400]));
+        return $p . '.' . hash_hmac('sha256', $p, $cfg['jwt_secret']);
     }
-
-    public static function attempt(string $email, string $password): bool
+    public static function user()
     {
-        $statement = Database::connection()->prepare(
-            'SELECT id, name, email, password_hash, role FROM users WHERE email = :email LIMIT 1'
-        );
-        $statement->execute(['email' => $email]);
-        $user = $statement->fetch();
-
-        if (!$user || !password_verify($password, $user['password_hash'])) {
-            return false;
-        }
-
-        session_regenerate_id(true);
-        unset($user['password_hash']);
-        $_SESSION['user'] = $user;
-
-        return true;
-    }
-
-    public static function logout(): void
-    {
-        unset($_SESSION['user']);
-        if (ini_get('session.use_cookies')) {
-            $parameters = session_get_cookie_params();
-            setcookie(session_name(), '', time() - 42000, $parameters['path'], $parameters['domain'], $parameters['secure'], $parameters['httponly']);
-        }
-        session_destroy();
+        $h = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+        if (strpos($h, 'Bearer ') !== 0) return null;
+        $cfg = require __DIR__ . '/../../config/app.php';
+        $parts = explode('.', substr($h, 7));
+        if (count($parts) !== 2) return null;
+        if (hash_hmac('sha256', $parts[0], $cfg['jwt_secret']) !== $parts[1]) return null;
+        $d = json_decode(base64_decode($parts[0]), true);
+        if (!$d || $d['exp'] < time()) return null;
+        return $d;
     }
 }

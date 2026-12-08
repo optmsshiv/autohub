@@ -1,14 +1,21 @@
 <?php
-declare(strict_types=1);
-
-final class Response
+class Response
 {
-    public static function json(array $data, int $status = 200): never
+    public static function ok($data = [], $meta = [])
     {
-        http_response_code($status);
-        header('Content-Type: application/json; charset=utf-8');
-        header('Cache-Control: no-store');
-        echo json_encode($data, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+        header('Content-Type: application/json');
+        echo json_encode(['success' => true, 'data' => $data, 'meta' => $meta]);
         exit;
+    }
+    public static function error($code, $msg, $http = 400)
+    {
+        http_response_code($http);
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'error' => ['code' => $code, 'message' => $msg]]);
+        exit;
+    }
+    public static function input()
+    {
+        return json_decode(file_get_contents('php://input'), true) ?: [];
     }
 }

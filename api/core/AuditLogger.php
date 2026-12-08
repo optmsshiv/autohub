@@ -1,20 +1,15 @@
 <?php
-declare(strict_types=1);
-
-final class AuditLogger
+require_once __DIR__ . '/Database.php';
+class AuditLogger
 {
-    public static function record(int $userId, string $action, string $entity, ?int $entityId, array $details = []): void
+    public static function log($tenant_id, $user, $action, $module, $entity_id = null, $old = null, $new = null)
     {
-        $statement = Database::connection()->prepare(
-            'INSERT INTO audit_logs (user_id, action, entity, entity_id, details, created_at)
-             VALUES (:user_id, :action, :entity, :entity_id, :details, CURRENT_TIMESTAMP)'
-        );
-        $statement->execute([
-            'user_id' => $userId,
-            'action' => $action,
-            'entity' => $entity,
-            'entity_id' => $entityId,
-            'details' => json_encode($details, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE),
-        ]);
+        try {
+            Database::query(
+                "INSERT INTO audit_logs (id,tenant_id,user_id,user_name,action,module,entity_id,old_value,new_value,ip_address,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,NOW())",
+                ['aud_' . bin2hex(random_bytes(8)), $tenant_id, $user['id'] ?? null, $user['name'] ?? ($user['email'] ?? 'System'), $action, $module, $entity_id, $old ? json_encode($old) : null, $new ? json_encode($new) : null, $_SERVER['REMOTE_ADDR'] ?? '']
+            );
+        } catch (Exception $e) {
+        }
     }
 }

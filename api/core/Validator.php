@@ -1,27 +1,23 @@
 <?php
-declare(strict_types=1);
-
-final class Validator
+class Validator
 {
-    public static function requiredString(array $input, string $key, int $maxLength = 255): ?string
+    public static function required($in, $fields)
     {
-        $value = $input[$key] ?? null;
-        if (!is_string($value)) {
-            return null;
+        foreach ($fields as $f) {
+            if (!isset($in[$f]) || trim((string)$in[$f]) === '') throw new Exception(ucfirst(str_replace('_', ' ', $f)) . ' is required');
         }
-
-        $value = trim($value);
-        return $value !== '' && mb_strlen($value) <= $maxLength ? $value : null;
     }
-
-    public static function positiveNumber(array $input, string $key): ?float
+    public static function email($v)
     {
-        $value = $input[$key] ?? null;
-        if (!is_numeric($value)) {
-            return null;
-        }
-
-        $number = (float) $value;
-        return is_finite($number) && $number >= 0 ? $number : null;
+        if (!filter_var($v, FILTER_VALIDATE_EMAIL)) throw new Exception('Valid email is required');
+    }
+    public static function slug($v)
+    {
+        if (!preg_match('/^[a-z0-9-]+$/', $v)) throw new Exception('Slug must be lowercase letters, numbers and hyphen only');
+    }
+    public static function role($v)
+    {
+        $ok = ['SUPER_ADMIN', 'TENANT_ADMIN', 'MANAGER', 'CASHIER', 'ACCOUNTANT', 'INVENTORY', 'SALES'];
+        if (!in_array($v, $ok)) throw new Exception('Invalid role');
     }
 }

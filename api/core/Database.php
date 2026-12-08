@@ -1,26 +1,27 @@
 <?php
-declare(strict_types=1);
-
-final class Database
+class Database
 {
-    private static ?PDO $connection = null;
-
-    public static function connection(): PDO
+    private static $pdo = null;
+    public static function get()
     {
-        if (self::$connection === null) {
-            $config = require dirname(__DIR__, 2) . '/config/database.php';
-            self::$connection = new PDO(
-                $config['dsn'],
-                $config['username'],
-                $config['password'],
-                [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    PDO::ATTR_EMULATE_PREPARES => false,
-                ]
-            );
-        }
-
-        return self::$connection;
+        if (self::$pdo) return self::$pdo;
+        $c = require __DIR__ . '/../../config/database.php';
+        $dsn = $c['driver'] === 'pgsql' ? "pgsql:host={$c['host']};dbname={$c['database']}" : "mysql:host={$c['host']};dbname={$c['database']};charset={$c['charset']}";
+        self::$pdo = new PDO($dsn, $c['username'], $c['password'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+        return self::$pdo;
+    }
+    public static function query($sql, $p = [])
+    {
+        $s = self::get()->prepare($sql);
+        $s->execute($p);
+        return $s;
+    }
+    public static function select($sql, $p = [])
+    {
+        return self::query($sql, $p)->fetchAll();
+    }
+    public static function selectOne($sql, $p = [])
+    {
+        return self::query($sql, $p)->fetch();
     }
 }

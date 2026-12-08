@@ -1,9 +1,2 @@
 <?php
-declare(strict_types=1);
-
-return [
-    'name' => getenv('APP_NAME') ?: 'Autohub',
-    'debug' => filter_var(getenv('APP_DEBUG') ?: 'false', FILTER_VALIDATE_BOOL),
-    'session_name' => getenv('SESSION_NAME') ?: 'autohub_session',
-    'base_path' => rtrim(getenv('APP_BASE_PATH') ?: '', '/'),
-];
+return ['name' => 'OPTMS AutoHub ERP', 'version' => '2.0.0', 'api_version' => 'v1', 'api_base' => '/autohub/api/v1', 'jwt_secret' => 'change-this-to-32-random-chars-autohub-2026', 'jwt_expires_days' => 7, 'features' => ['batteries' => true, 'multi_branch' => false]];

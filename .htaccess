@@ -1,12 +1,9 @@
 Options -Indexes
-
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteRule ^(?:config|database)(?:/|$) - [F,NC,L]
-    RewriteRule ^api/.*\.php$ - [F,NC,L]
-    RewriteRule ^api/v1/([a-z0-9-]+)$ api/v1/$1.php [QSA,END,NC]
-</IfModule>
-
-<FilesMatch "^(?:\.env|composer\.(?:json|lock))$">
-    Require all denied
-</FilesMatch>
+RewriteEngine On
+RewriteRule ^(config|database|api/core|api/services|api/repositories)/ - [F,L]
+RewriteRule ^api/v1/([a-z-]+)$ api/v1/$1.php [L,QSA]
+RewriteRule ^api/v1/([a-z-]+)/([a-z-]+)$ api/v1/$1.php?action=$2 [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^pages/([a-z-]+)$ pages/$1.php [L]
+php_flag display_errors Off

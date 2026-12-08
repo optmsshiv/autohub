@@ -1,33 +1,22 @@
 <?php
-declare(strict_types=1);
-
-final class Middleware
+require_once __DIR__ . '/Auth.php';
+require_once __DIR__ . '/Response.php';
+class Middleware
 {
-    public static function requireAuth(): array
+    public static function auth()
     {
-        $user = Auth::user();
-        if ($user === null) {
-            Response::json(['error' => 'Authentication required'], 401);
-        }
-
-        return $user;
+        $u = Auth::user();
+        if (!$u) Response::error('UNAUTHORIZED', 'Please login', 401);
+        return $u;
     }
-
-    public static function requireMethod(string $method): void
+    public static function perm($user, ...$perms)
     {
-        if (($_SERVER['REQUEST_METHOD'] ?? '') !== strtoupper($method)) {
-            header('Allow: ' . strtoupper($method));
-            Response::json(['error' => 'Method not allowed'], 405);
+        $all = require __DIR__ . '/../../config/permissions.php';
+        if (in_array($user['role'], ['SUPER_ADMIN', 'TENANT_ADMIN'])) return true;
+        $allowed = $all[$user['role']] ?? [];
+        foreach ($perms as $p) {
+            if (in_array($p, $allowed) || in_array(explode(':', $p)[0] . ':*', $allowed)) return true;
         }
-    }
-
-    public static function jsonInput(): array
-    {
-        $input = json_decode((string) file_get_contents('php://input'), true);
-        if (!is_array($input)) {
-            Response::json(['error' => 'A valid JSON object is required'], 400);
-        }
-
-        return $input;
+        Response::error('FORBIDDEN', 'Permission denied: ' . implode(', ', $perms), 403);
     }
 }

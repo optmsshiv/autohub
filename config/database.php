@@ -1,8 +1,7 @@
 <?php
-declare(strict_types=1);
-
-return [
-    'dsn' => getenv('DB_DSN') ?: 'mysql:host=127.0.0.1;dbname=autohub;charset=utf8mb4',
-    'username' => getenv('DB_USERNAME') ?: 'root',
-    'password' => getenv('DB_PASSWORD') ?: '',
-];
+return ['driver' => getenv('DB_DRIVER') ?: 'mysql', 
+'host' => 'localhost', 
+'database' => 'edrppymy_optms_autohub', 
+'username' => 'edrppymy_optms_autohub', 
+'password' => '1357@Autohub', 
+'charset' => 'utf8mb4'];

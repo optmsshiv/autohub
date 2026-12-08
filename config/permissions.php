@@ -1,7 +1,2 @@
 <?php
-declare(strict_types=1);
-
-return [
-    'admin' => ['*'],
-    'staff' => ['products.read', 'products.write', 'stock-audit.read', 'stock-audit.write'],
-];
+return ['SUPER_ADMIN' => ['*'], 'TENANT_ADMIN' => ['*'], 'MANAGER' => ['products:read', 'products:write', 'sales:*', 'purchases:*', 'customers:*', 'inventory:*', 'reports:read', 'users:read'], 'CASHIER' => ['sales:create', 'sales:read', 'pos:*', 'products:read', 'customers:read'], 'ACCOUNTANT' => ['accounts:*', 'reports:*', 'sales:read', 'purchases:read'], 'INVENTORY' => ['products:*', 'inventory:*', 'purchases:read', 'stock-audit:*'], 'SALES' => ['sales:*', 'customers:*', 'products:read']];
