@@ -1,9 +1,16 @@
 Options -Indexes
 RewriteEngine On
+RewriteBase /
+
+# BLOCK sensitive folders
 RewriteRule ^(config|database|api/core|api/services|api/repositories)/ - [F,L]
-RewriteRule ^api/v1/([a-z-]+)$ api/v1/$1.php [L,QSA]
-RewriteRule ^api/v1/([a-z-]+)/([a-z-]+)$ api/v1/$1.php?action=$2 [L,QSA]
+
+# Clean pages: /pages/dashboard -> /pages/dashboard.php
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^pages/([a-z-]+)$ pages/$1.php [L]
+
+# Clean API: /api/v1/products -> /api/v1/products.php
+RewriteRule ^api/v1/([a-z-]+)$ api/v1/$1.php [L,QSA]
+
 php_flag display_errors Off
