@@ -1,8 +1,86 @@
-<!-- In sidebar.php, keep same nav links, but wrap like this -->
 <aside class="sidebar" id="sidebar">
-  <div class="sidebar-brand">... logo + name ...</div>
-  <div class="sidebar-search">... search ...</div>
-  <nav class="sidebar-nav" id="sidebarNav">... all nav links ...</nav>
-  <div class="sidebar-help">... help ...</div>
-  <div class="sidebar-user">... user ...</div>
+  <div class="sidebar-brand">
+    <div class="logo-icon">OA</div>
+    <div class="brand-text">
+      <div class="brand-name">OPTMS AutoHub</div>
+      <div class="brand-sub">STEP 2 • API v1 • Multi-Tenant</div>
+    </div>
+    <button class="sidebar-close" onclick="toggleSidebar()">×</button>
+  </div>
+
+  <div class="sidebar-search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input id="sidebarSearch" placeholder="Search menu..." oninput="filterNav(this.value)">
+  </div>
+
+  <nav class="sidebar-nav" id="sidebarNav">
+    <div class="nav-section">MAIN</div>
+    <a class="nav-link" data-page="dashboard" href="/../pages/dashboard"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+    <a class="nav-link" data-page="pos" href="/../pages/pos"><i class="fa-solid fa-cash-register"></i><span>POS Billing</span><span class="nav-badge">HOT</span></a>
+
+    <div class="nav-section">CATALOG</div>
+    <a class="nav-link" data-page="products" href="/../pages/products"><i class="fa-solid fa-boxes-stacked"></i><span>Products</span></a>
+    <a class="nav-link" data-page="inventory" href="/../pages/inventory"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-link" data-page="stock-audit" href="/../pages/stock-audit"><i class="fa-solid fa-clipboard-check"></i><span>Stock Audit</span></a>
+    <a class="nav-link" data-page="batteries" href="/../pages/batteries"><i class="fa-solid fa-car-battery"></i><span>Batteries</span></a>
+
+    <div class="nav-section">TRANSACTIONS</div>
+    <a class="nav-link" data-page="purchases" href="/../pages/purchases"><i class="fa-solid fa-cart-flatbed"></i><span>Purchase</span></a>
+    <a class="nav-link" data-page="sales" href="/../pages/sales"><i class="fa-solid fa-file-invoice"></i><span>Sales</span></a>
+
+    <div class="nav-section">PARTNERS</div>
+    <a class="nav-link" data-page="customers" href="/../pages/customers"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-link" data-page="suppliers" href="/../pages/suppliers"><i class="fa-solid fa-truck-field"></i><span>Suppliers</span></a>
+
+    <div class="nav-section">FINANCE</div>
+    <a class="nav-link" data-page="accounts" href="/../pages/accounts"><i class="fa-solid fa-sack-dollar"></i><span>Accounts</span></a>
+    <a class="nav-link" data-page="reports" href="/../pages/reports"><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a>
+
+    <div class="nav-section">ADMIN</div>
+    <a class="nav-link" data-page="users" href="/../pages/users"><i class="fa-solid fa-user-shield"></i><span>Users &amp; Roles</span></a>
+    <a class="nav-link" data-page="tenants" href="/../pages/tenants"><i class="fa-solid fa-building"></i><span>Tenants (Shops)</span></a>
+    <a class="nav-link" data-page="audit-logs" href="/../pages/audit-logs"><i class="fa-solid fa-clock-rotate-left"></i><span>Audit Logs</span></a>
+    <a class="nav-link" data-page="settings" href="/../pages/settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+
+  <div class="sidebar-help">
+    <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
+    <div><strong>Need help?</strong><small>Stock, billing or audit issue?</small></div>
+    <a href="/../pages/audit-logs">View logs →</a>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="avatar">SS</div>
+    <div class="user-info">
+      <strong id="userName">User</strong>
+      <small id="userRole">Role • Shop</small>
+    </div>
+    <button class="logout-btn" onclick="logout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+  </div>
 </aside>
+
+<!-- TOPBAR / HEADER -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+    <div>
+      <div class="topbar-title"><?= htmlspecialchars($pageTitle ?? 'Dashboard') ?></div>
+      <div class="breadcrumb"><a href="/../pages/dashboard">Home</a> <span>/</span> <span><?= htmlspecialchars($pageTitle ?? 'Dashboard') ?></span></div>
+    </div>
+  </div>
+  <div class="topbar-center">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input id="globalSearch" placeholder="Search products, customers, bills..." onkeydown="if(event.key==='Enter') globalSearchGo()">
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn bell" onclick="toggleNotif(event)"><i class="fa-regular fa-bell"></i><span class="bell-dot">3</span></button>
+    <div class="notif-dropdown" id="notifDropdown">
+      <strong>Notifications</strong>
+      <div>⚠️ 6 items low in stock</div>
+      <div>✅ New sale — ₹2,450</div>
+      <div>🔋 Battery warranty expiring</div>
+      <a href="/../pages/audit-logs">View all →</a>
+    </div>
+    <div class="top-avatar">SS</div>
+  </div>
+</header>
